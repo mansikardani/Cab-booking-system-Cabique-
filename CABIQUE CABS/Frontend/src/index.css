@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #F8F8F6;
+  color: #1A1A1A;
+  padding-top: 56px;
+}
+
+/* ═══════════════════════════════════════
+   CUSTOM CURSOR  – elegant ring + dot
+═══════════════════════════════════════ */
+#cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #5DBE3A;
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease, background 0.2s;
+}
+#cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgba(93, 190, 58, 0.55);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, height 0.25s ease,
+              border-color 0.25s ease, background 0.25s ease,
+              opacity 0.25s ease;
+}
+/* hover on interactive elements */
+body:has(a:hover, button:hover, [role="button"]:hover) #cursor-ring {
+  width: 52px;
+  height: 52px;
+  border-color: rgba(93, 190, 58, 0.8);
+  background: rgba(93, 190, 58, 0.07);
+}
+body:has(a:hover, button:hover, [role="button"]:hover) #cursor-dot {
+  transform: translate(-50%, -50%) scale(1.5);
+  background: #4CAF30;
+}
+/* touch devices — hide custom cursor */
+@media (hover: none) {
+  #cursor-dot, #cursor-ring { display: none; }
+}
+
+/* ── Glass Utility Classes ── */
+.glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.glass-dark {
+  background: rgba(17, 24, 39, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Animated gradient hero background ── */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero-gradient {
+  background: linear-gradient(135deg, #0f2017 0%, #162c10 25%, #1a3a18 50%, #111f0d 75%, #0a1a08 100%);
+  background-size: 300% 300%;
+  animation: gradientShift 12s ease infinite;
+}
+
+/* ── Floating blob animation ── */
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -20px) scale(1.05); }
+  66%       { transform: translate(-20px, 15px) scale(0.97); }
+}
+.blob {
+  border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+  animation: blobFloat 10s ease-in-out infinite;
+  filter: blur(60px);
+  opacity: 0.18;
+}
+.blob-2 { animation-delay: -4s; animation-duration: 14s; }
+.blob-3 { animation-delay: -7s; animation-duration: 11s; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D0D0D0; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #5DBE3A; }
+
+/* ── Nav Link Underline Animation ── */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: #5DBE3A;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after { width: 100%; }
+
+/* ── Header scroll state ── */
+.scrolled-header {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06) !important;
+}
